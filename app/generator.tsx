@@ -60,13 +60,13 @@ export default function Generator() {
           <label>Biaya parkir (otomatis)
             <input readOnly value={calc.ok ? `Rp ${rupiah(fee)}` : "-"} />
           </label>
-          <label>Flazz balance (Rp)
+          <label>Tapcash balance (Rp)
             <input inputMode="numeric" value={f.balance} onChange={set("balance")} />
           </label>
-          <label>Flazz CardNo
+          <label>Tapcash CardNo
             <input inputMode="numeric" value={f.cardNo} onChange={set("cardNo")} />
           </label>
-          <label>Flazz TID
+          <label>Tapcash TID
             <input value={f.tid} onChange={set("tid")} />
           </label>
         </div>
@@ -96,9 +96,9 @@ export default function Generator() {
             </pre>
             <div className="gap" />
             <pre>
-              {`Flazz Balance: Rp${pad(bal, 9)}`}{"\n"}
-              {`Flazz CardNo : ${f.cardNo}`}{"\n"}
-              {`Flazz TID    : ${f.tid}`}
+              {`Tapcash Balance: Rp${pad(bal, 9)}`}{"\n"}
+              {`Tapcash CardNo : ${f.cardNo}`}{"\n"}
+              {`Tapcash TID    : ${f.tid}`}
             </pre>
             <div className="foot">
               TERIMA KASIH<br />Biaya Parkir<br />sudah termasuk PBJT Parkir
