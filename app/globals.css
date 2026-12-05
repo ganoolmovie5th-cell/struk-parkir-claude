@@ -176,3 +176,11 @@ body:has(.top) .prefs { right: max(126px, calc((100vw - 760px) / 2 + 126px)); }
   input[type="date"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-width: 0; text-align: left; }
   input[type="date"]::-webkit-date-and-time-value { text-align: left; min-height: 1.3em; }
 }
+
+/* ---------- Show/hide password ---------- */
+.pw { position: relative; display: block; }
+.pw input { padding-right: 48px; }
+.pw input::-ms-reveal, .pw input::-ms-clear { display: none; }
+.eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; display: grid; place-items: center; background: transparent; border: 0; border-radius: 8px; color: var(--mute); cursor: pointer; }
+.eye:hover { color: var(--ink); }
+.eye:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 0; }
