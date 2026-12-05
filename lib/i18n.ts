@@ -51,7 +51,7 @@ const id = {
     zoom: "Zoom",
     zoomOut: "Perkecil",
     zoomIn: "Perbesar",
-    print: "Cetak struk",
+    print: "Cetak",
     close: "Tutup",
   },
   nf: {
@@ -118,7 +118,7 @@ const en: Dict = {
     zoom: "Zoom",
     zoomOut: "Zoom out",
     zoomIn: "Zoom in",
-    print: "Print receipt",
+    print: "Print",
     close: "Close",
   },
   nf: {
