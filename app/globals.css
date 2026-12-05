@@ -139,7 +139,14 @@ input[readonly] { color: var(--accent-2); border-style: dashed; }
 }
 
 /* ---------- Bahasa & tema ---------- */
-.prefs { position: fixed; right: 14px; bottom: 14px; z-index: 5; display: flex; gap: 8px; align-items: center; }
+.prefs { position: absolute; top: 24px; right: max(20px, calc((100vw - 760px) / 2 + 20px)); z-index: 5; display: flex; gap: 8px; align-items: center; }
+.top { padding-right: 160px; }
+@media (max-width: 560px) {
+  .prefs { top: 12px; right: 20px; }
+  .top { padding-right: 0; }
+  .wrap { padding-top: 68px; }
+  .login { padding-top: 64px; }
+}
 .seg { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
 .seg button { background: transparent; border: 0; color: var(--mute); font: inherit; font-size: 12px; font-weight: 700; min-width: 40px; min-height: 34px; border-radius: 999px; cursor: pointer; }
 .seg button.on { background: var(--accent); color: #fff; }
