@@ -6,13 +6,21 @@ import { calcFee, durationText, fmtDate, parseLocal, rupiah } from "@/lib/parkin
 const init = {
   location: "ITC KUNINGAN",
   ticket: "PP205-FLEG5",
-  inAt: "2026-11-18T12:57:08",
+  inDate: "2026-11-18",
+  inTime: "12:57:08",
   inGate: "M03",
-  outAt: "2026-11-18T13:58:46",
+  outDate: "2026-11-18",
+  outTime: "13:58:46",
   outGate: "F05",
   balance: "12279",
   cardNo: "0145200308419904",
   tid: "ESP03214",
+};
+
+const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d:[0-5]\d$/;
+const fmtTime = (v: string) => {
+  const d = v.replace(/\D/g, "").slice(0, 6);
+  return d.slice(0, 2) + (d.length > 2 ? ":" + d.slice(2, 4) : "") + (d.length > 4 ? ":" + d.slice(4, 6) : "");
 };
 
 const pad = (n: number, w: number) => rupiah(n).padStart(w);
@@ -58,6 +66,8 @@ export default function Generator({ t }: { t: Dict["app"] }) {
 
   const set = (k: keyof typeof init) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setF((s) => ({ ...s, [k]: e.target.value }));
+  const setTime = (k: "inTime" | "outTime") => (e: React.ChangeEvent<HTMLInputElement>) =>
+    setF((s) => ({ ...s, [k]: fmtTime(e.target.value) }));
   const setBalance = (e: React.ChangeEvent<HTMLInputElement>) =>
     setF((s) => ({ ...s, balance: e.target.value.replace(/\D/g, "").slice(0, 9) }));
 
@@ -68,12 +78,14 @@ export default function Generator({ t }: { t: Dict["app"] }) {
     if (!open && d.open) d.close();
   }, [open]);
 
+  const valid = Boolean(f.inDate && f.outDate && TIME_RE.test(f.inTime) && TIME_RE.test(f.outTime));
   const calc: Calc = useMemo(() => {
-    const a = parseLocal(f.inAt), b = parseLocal(f.outAt);
+    if (!valid) return { sec: 0, ok: false };
+    const a = parseLocal(`${f.inDate}T${f.inTime}`), b = parseLocal(`${f.outDate}T${f.outTime}`);
     if (!a || !b) return { sec: 0, ok: false };
     const sec = Math.round((b.getTime() - a.getTime()) / 1000);
     return { sec, ok: sec > 0, a, b };
-  }, [f.inAt, f.outAt]);
+  }, [valid, f.inDate, f.inTime, f.outDate, f.outTime]);
 
   const fee = calcFee(calc.sec);
   const bal = Number(f.balance) || 0;
@@ -93,11 +105,17 @@ export default function Generator({ t }: { t: Dict["app"] }) {
           <label>{t.inGate}
             <input value={f.inGate} onChange={set("inGate")} />
           </label>
-          <label>{t.inAt}
-            <input type="datetime-local" step={1} value={f.inAt} onChange={set("inAt")} />
+          <label>{t.inDate}
+            <input type="date" value={f.inDate} onChange={set("inDate")} />
           </label>
-          <label>{t.outAt}
-            <input type="datetime-local" step={1} value={f.outAt} onChange={set("outAt")} />
+          <label>{t.inTime}
+            <input inputMode="numeric" placeholder="HH:MM:SS" maxLength={8} autoComplete="off" value={f.inTime} onChange={setTime("inTime")} />
+          </label>
+          <label>{t.outDate}
+            <input type="date" value={f.outDate} onChange={set("outDate")} />
+          </label>
+          <label>{t.outTime}
+            <input inputMode="numeric" placeholder="HH:MM:SS" maxLength={8} autoComplete="off" value={f.outTime} onChange={setTime("outTime")} />
           </label>
           <label>{t.outGate}
             <input value={f.outGate} onChange={set("outGate")} />
@@ -119,7 +137,7 @@ export default function Generator({ t }: { t: Dict["app"] }) {
           </label>
         </div>
         <p className="err" role="alert" style={{ marginTop: 12 }}>
-          {!calc.ok && t.outBeforeIn}
+          {!valid ? t.invalidTime : !calc.ok ? t.outBeforeIn : ""}
         </p>
         <div className="actions">
           <button className="btn" onClick={() => setOpen(true)} disabled={!calc.ok}>{t.preview}</button>
