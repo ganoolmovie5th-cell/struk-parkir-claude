@@ -93,7 +93,7 @@ input[readonly] { color: var(--accent-2); border-style: dashed; }
   font-family: "Courier New", Courier, ui-monospace, monospace; font-size: 8.4px; line-height: 1.5;
   box-shadow: 0 6px 24px rgba(0,0,0,.35);
 }
-.paper .c { text-align: center; letter-spacing: .06em; font-size: 12px; margin: 8px 0 14px; }
+.paper .c { text-align: center; font-weight: 800; letter-spacing: .06em; font-size: 12px; margin: 8px 0 14px; }
 .paper .big { font-weight: 800; font-size: 13px; letter-spacing: .04em; }
 .paper pre { margin: 0; font: inherit; white-space: pre-wrap; word-break: break-all; }
 .paper .gap { height: 1.3em; }
