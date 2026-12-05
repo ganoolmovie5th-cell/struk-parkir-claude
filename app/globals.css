@@ -140,10 +140,10 @@ input[readonly] { color: var(--accent-2); border-style: dashed; }
 
 /* ---------- Bahasa & tema ---------- */
 .prefs { position: absolute; top: 24px; right: max(20px, calc((100vw - 760px) / 2 + 20px)); z-index: 5; display: flex; gap: 8px; align-items: center; }
-.top { padding-right: 160px; }
+.top .btn { min-width: 96px; }
+body:has(.top) .prefs { right: max(126px, calc((100vw - 760px) / 2 + 126px)); }
 @media (max-width: 560px) {
-  .prefs { top: 12px; right: 20px; }
-  .top { padding-right: 0; }
+  .prefs, body:has(.top) .prefs { top: 12px; right: 20px; }
   .wrap { padding-top: 68px; }
   .login { padding-top: 64px; }
 }
