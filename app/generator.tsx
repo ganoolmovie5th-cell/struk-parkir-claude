@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { Dict } from "@/lib/i18n";
 import { calcFee, durationText, fmtDate, parseLocal, rupiah } from "@/lib/parking";
 
 const init = {
@@ -49,7 +50,7 @@ function Receipt({ f, calc, fee, bal, zoom }: { f: typeof init; calc: Calc; fee:
 
 const ZMIN = 0.6, ZMAX = 3;
 
-export default function Generator() {
+export default function Generator({ t }: { t: Dict["app"] }) {
   const [f, setF] = useState(init);
   const [open, setOpen] = useState(false);
   const [zoom, setZoom] = useState(1.6);
@@ -81,67 +82,67 @@ export default function Generator() {
   return (
     <>
       <section className="card no-print" aria-labelledby="t">
-        <h2 id="t" style={{ marginBottom: 16 }}>Data struk</h2>
+        <h2 id="t" style={{ marginBottom: 16 }}>{t.heading}</h2>
         <div className="fields">
-          <label className="full">Lokasi parkir
+          <label className="full">{t.location}
             <input value={f.location} onChange={set("location")} />
           </label>
-          <label>Kode tiket
+          <label>{t.ticket}
             <input value={f.ticket} onChange={set("ticket")} />
           </label>
-          <label>Gate masuk
+          <label>{t.inGate}
             <input value={f.inGate} onChange={set("inGate")} />
           </label>
-          <label>Waktu masuk (In)
+          <label>{t.inAt}
             <input type="datetime-local" step={1} value={f.inAt} onChange={set("inAt")} />
           </label>
-          <label>Waktu keluar
+          <label>{t.outAt}
             <input type="datetime-local" step={1} value={f.outAt} onChange={set("outAt")} />
           </label>
-          <label>Gate keluar
+          <label>{t.outGate}
             <input value={f.outGate} onChange={set("outGate")} />
           </label>
-          <label>Durasi (otomatis)
+          <label>{t.duration}
             <input readOnly value={calc.ok ? durationText(calc.sec) : "-"} />
           </label>
-          <label>Biaya parkir (otomatis)
+          <label>{t.fee}
             <input readOnly value={calc.ok ? `Rp ${rupiah(fee)}` : "-"} />
           </label>
-          <label>Tapcash balance (Rp)
+          <label>{t.balance}
             <input inputMode="numeric" value={f.balance ? rupiah(bal) : ""} onChange={setBalance} />
           </label>
-          <label>Tapcash CardNo
+          <label>{t.cardNo}
             <input inputMode="numeric" value={f.cardNo} onChange={set("cardNo")} />
           </label>
-          <label>Tapcash TID
+          <label>{t.tid}
             <input value={f.tid} onChange={set("tid")} />
           </label>
         </div>
         <p className="err" role="alert" style={{ marginTop: 12 }}>
-          {!calc.ok && "Waktu keluar harus setelah waktu masuk."}
+          {!calc.ok && t.outBeforeIn}
         </p>
         <div className="actions">
-          <button className="btn" onClick={() => setOpen(true)} disabled={!calc.ok}>Pratinjau &amp; cetak</button>
+          <button className="btn" onClick={() => setOpen(true)} disabled={!calc.ok}>{t.preview}</button>
         </div>
-        <p className="hint">Tarif mobil: Rp 5.000 jam pertama, tambah Rp 4.000 untuk tiap jam berikutnya. Ukuran cetak 58 mm.</p>
+        <p className="hint">{t.hint}</p>
       </section>
 
       <dialog
         ref={dlg}
         className="modal no-print"
-        aria-label="Pratinjau struk"
+        aria-label={t.modal}
         onClose={() => setOpen(false)}
         onClick={(e) => { if (e.target === dlg.current) setOpen(false); }}
       >
         <div className="modal-bar">
-          <div className="zoom" role="group" aria-label="Zoom">
-            <button className="btn ghost" onClick={() => zoomBy(-0.2)} disabled={zoom <= ZMIN} aria-label="Perkecil">&minus;</button>
+          <div className="zoom" role="group" aria-label={t.zoom}>
+            <button className="btn ghost" onClick={() => zoomBy(-0.2)} disabled={zoom <= ZMIN} aria-label={t.zoomOut}>&minus;</button>
             <span aria-live="polite">{Math.round(zoom * 100)}%</span>
-            <button className="btn ghost" onClick={() => zoomBy(0.2)} disabled={zoom >= ZMAX} aria-label="Perbesar">+</button>
+            <button className="btn ghost" onClick={() => zoomBy(0.2)} disabled={zoom >= ZMAX} aria-label={t.zoomIn}>+</button>
           </div>
           <div className="zoom">
-            <button className="btn" onClick={() => window.print()}>Cetak struk</button>
-            <button className="btn ghost" onClick={() => setOpen(false)}>Tutup</button>
+            <button className="btn" onClick={() => window.print()}>{t.print}</button>
+            <button className="btn ghost" onClick={() => setOpen(false)}>{t.close}</button>
           </div>
         </div>
         <div className="modal-body">

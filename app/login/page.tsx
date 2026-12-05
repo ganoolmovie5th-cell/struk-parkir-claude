@@ -1,27 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { getDict } from "@/lib/i18n";
 import { isLoggedIn } from "@/lib/session";
 import LoginForm from "./form";
 
-export const metadata: Metadata = {
-  title: "Masuk",
-  description: "Masuk ke sistem internal Struk Parkir untuk operator.",
-  alternates: { canonical: "/login" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getDict();
+  return { title: t.login.metaTitle, description: t.login.metaDesc, alternates: { canonical: "/login" } };
+}
 
 export default async function Login() {
   if (await isLoggedIn()) redirect("/");
+  const t = await getDict();
   return (
     <main className="login">
       <div className="card">
         <div>
-          <div className="brand"><i aria-hidden>P</i> Struk Parkir</div>
-          <h1 style={{ marginTop: 18 }}>Masuk</h1>
-          <p className="sub">Khusus operator. Masukkan akun administrator.</p>
+          <div className="brand"><i aria-hidden>P</i> {t.brand}</div>
+          <h1 style={{ marginTop: 18 }}>{t.login.title}</h1>
+          <p className="sub">{t.login.sub}</p>
         </div>
-        <LoginForm />
-        <p className="hint" style={{ margin: 0 }}><Link href="/privacy">Kebijakan Privasi</Link></p>
+        <LoginForm t={{ username: t.login.username, password: t.login.password, submit: t.login.submit, submitting: t.login.submitting }} />
+        <p className="hint" style={{ margin: 0 }}><Link href="/privacy">{t.privacy}</Link></p>
       </div>
     </main>
   );
