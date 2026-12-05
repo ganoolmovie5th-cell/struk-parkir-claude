@@ -125,6 +125,7 @@ input[readonly] { color: var(--accent-2); border-style: dashed; }
 .zoom { display: flex; align-items: center; gap: 8px; }
 .zoom span { min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; color: var(--mute); }
 .zoom .btn { padding: 8px 14px; }
+.zoom .btn[aria-label] { min-width: 44px; font-size: 20px; line-height: 1; }
 .modal-body { flex: 1; overflow: auto; background: var(--well); padding: 20px; display: flex; justify-content: center; align-items: flex-start; }
 .modal-body .paper { flex: none; }
 .print-only { display: none; }

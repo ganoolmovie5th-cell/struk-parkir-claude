@@ -142,7 +142,7 @@ export default function Generator({ t }: { t: Dict["app"] }) {
           </div>
           <div className="zoom">
             <button className="btn" onClick={() => window.print()}>{t.print}</button>
-            <button className="btn ghost" onClick={() => setOpen(false)}>{t.close}</button>
+            <button className="btn ghost" onClick={() => setOpen(false)} aria-label={t.close} title={t.close}>&times;</button>
           </div>
         </div>
         <div className="modal-body">
