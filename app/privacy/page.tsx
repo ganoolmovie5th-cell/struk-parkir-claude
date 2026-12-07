@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Gtm from "@/app/gtm";
 import { getDict } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,6 +21,7 @@ export default async function Privacy() {
           <p>{p}</p>
         </section>
       ))}
+      <Gtm />
     </main>
   );
 }

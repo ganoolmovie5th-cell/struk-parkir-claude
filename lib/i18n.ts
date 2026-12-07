@@ -68,11 +68,11 @@ const id = {
   pv: {
     metaTitle: "Kebijakan Privasi",
     metaDesc: "Data apa yang dikumpulkan situs Struk Parkir, bagaimana dipakai, dan pihak ketiga yang terlibat.",
-    updated: "Terakhir diperbarui: 4 Desember 2026.",
+    updated: "Terakhir diperbarui: 5 Desember 2026.",
     s: [
       ["Data yang kami simpan", "Situs ini adalah sistem internal operator. Data yang Anda isi di formulir (lokasi, jam, nomor kartu, saldo, TID) hanya diproses di browser Anda untuk membuat struk. Data itu tidak dikirim ke server dan tidak disimpan di basis data."],
-      ["Cookie", "Setelah login, kami memasang cookie sesi (sp_session) yang bersifat httpOnly dan berlaku 12 jam, hanya untuk menjaga status login. Kami juga menyimpan pilihan bahasa dan tema Anda (lang, theme) selama 1 tahun. Kami tidak memakai cookie iklan dan analitik kami tidak memasang cookie."],
-      ["Pihak ketiga", "Situs dihosting di Vercel, yang dapat mencatat log akses standar (alamat IP, waktu, halaman) untuk keperluan operasional. Kami memakai Vercel Web Analytics untuk menghitung kunjungan halaman. Layanan ini mencatat alamat halaman, perujuk, jenis browser dan perangkat, serta negara asal kunjungan, tanpa cookie dan tanpa melacak Anda antar situs. Data formulir struk tidak ikut dikirim."],
+      ["Cookie", "Setelah login, kami memasang cookie sesi (sp_session) yang bersifat httpOnly dan berlaku 12 jam, hanya untuk menjaga status login. Kami juga menyimpan pilihan bahasa dan tema Anda (lang, theme) selama 1 tahun. Kami tidak memakai cookie iklan. Vercel Web Analytics tidak memasang cookie, tetapi tag yang dimuat lewat Google Tag Manager (lihat bagian Pihak ketiga) dapat memasang cookie sendiri."],
+      ["Pihak ketiga", "Situs dihosting di Vercel, yang dapat mencatat log akses standar (alamat IP, waktu, halaman) untuk keperluan operasional. Kami memakai Vercel Web Analytics untuk menghitung kunjungan halaman. Layanan ini mencatat alamat halaman, perujuk, jenis browser dan perangkat, serta negara asal kunjungan, tanpa cookie dan tanpa melacak Anda antar situs. Data formulir struk tidak ikut dikirim. Di halaman login, kebijakan privasi, dan 404 kami juga memasang Google Tag Manager (Google). Layanan ini memuat tag pihak ketiga yang dapat mengirim data kunjungan (alamat IP, halaman, perangkat) ke penyedia tag tersebut. Google Tag Manager tidak dimuat di halaman pembuatan struk setelah login, sehingga isi formulir tidak dikirim ke Google."],
       ["Hak Anda", "Karena formulir tidak disimpan, menutup atau memuat ulang halaman menghapus datanya. Untuk pertanyaan lain, hubungi administrator sistem."],
     ],
   },
@@ -140,11 +140,11 @@ const en: Dict = {
   pv: {
     metaTitle: "Privacy Policy",
     metaDesc: "What data the Parking Receipt site collects, how it is used, and which third parties are involved.",
-    updated: "Last updated: December 4, 2026.",
+    updated: "Last updated: December 5, 2026.",
     s: [
       ["Data we store", "This site is an internal operator system. The data you enter in the form (location, times, card number, balance, TID) is processed only in your browser to build the receipt. It is not sent to the server and not stored in a database."],
-      ["Cookies", "After login we set a session cookie (sp_session) that is httpOnly and lasts 12 hours, used only to keep you logged in. We also store your language and theme choice (lang, theme) for 1 year. We use no advertising cookies and our analytics sets no cookies."],
-      ["Third parties", "The site is hosted on Vercel, which may keep standard access logs (IP address, time, page) for operations. We use Vercel Web Analytics to count page visits. It records the page address, referrer, browser and device type, and country of the visit, without cookies and without tracking you across sites. Receipt form data is not sent."],
+      ["Cookies", "After login we set a session cookie (sp_session) that is httpOnly and lasts 12 hours, used only to keep you logged in. We also store your language and theme choice (lang, theme) for 1 year. We use no advertising cookies. Vercel Web Analytics sets no cookies, but tags loaded through Google Tag Manager (see Third parties) may set their own cookies."],
+      ["Third parties", "The site is hosted on Vercel, which may keep standard access logs (IP address, time, page) for operations. We use Vercel Web Analytics to count page visits. It records the page address, referrer, browser and device type, and country of the visit, without cookies and without tracking you across sites. Receipt form data is not sent. On the login, privacy policy, and 404 pages we also install Google Tag Manager (Google). It loads third-party tags that may send visit data (IP address, page, device) to the tag providers. Google Tag Manager is not loaded on the receipt page after login, so the form contents are never sent to Google."],
       ["Your rights", "Because the form is not stored, closing or reloading the page erases its data. For other questions, contact the system administrator."],
     ],
   },

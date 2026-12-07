@@ -1,5 +1,5 @@
 "use client";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { login } from "@/lib/actions";
 
 type T = { username: string; password: string; submit: string; submitting: string; show: string; hide: string };
@@ -7,6 +7,10 @@ type T = { username: string; password: string; submit: string; submitting: strin
 export default function LoginForm({ t }: { t: T }) {
   const [err, action, pending] = useActionState(login, null);
   const [show, setShow] = useState(false);
+  const ok = err === "OK";
+  useEffect(() => {
+    if (ok) window.location.assign("/"); // muat ulang penuh agar GTM tidak terbawa ke halaman struk
+  }, [ok]);
   return (
     <form action={action} style={{ display: "grid", gap: 14 }}>
       <label>{t.username}
@@ -24,9 +28,9 @@ export default function LoginForm({ t }: { t: T }) {
           </button>
         </span>
       </label>
-      <p className="err" role="alert">{err}</p>
-      <button className="btn" disabled={pending}>
-        {pending && <span className="spin" aria-hidden />}{pending ? t.submitting : t.submit}
+      <p className="err" role="alert">{ok ? "" : err}</p>
+      <button className="btn" disabled={pending || ok}>
+        {(pending || ok) && <span className="spin" aria-hidden />}{pending || ok ? t.submitting : t.submit}
       </button>
     </form>
   );

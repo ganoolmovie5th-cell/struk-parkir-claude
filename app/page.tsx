@@ -4,7 +4,6 @@ import { getDict } from "@/lib/i18n";
 import { isLoggedIn } from "@/lib/session";
 import { logout } from "@/lib/actions";
 import Generator from "./generator";
-import Link from "next/link";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getDict();
@@ -24,7 +23,7 @@ export default async function Home() {
           </button></form>
       </header>
       <Generator t={t.app} />
-      <p className="hint no-print"><Link href="/privacy">{t.privacy}</Link></p>
+      <p className="hint no-print"><a href="/privacy">{t.privacy}</a></p>
     </main>
   );
 }

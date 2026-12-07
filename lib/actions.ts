@@ -31,7 +31,7 @@ export async function login(_: string | null, form: FormData) {
   }
   fails.delete(ip);
   await createSession();
-  redirect("/");
+  return "OK";
 }
 
 export async function logout() {

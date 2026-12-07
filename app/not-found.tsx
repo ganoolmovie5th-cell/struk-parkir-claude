@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Gtm from "@/app/gtm";
 import { getDict } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -17,6 +18,7 @@ export default async function NotFound() {
         <p className="sub">{t.nf.text}</p>
         <Link className="btn" href="/">{t.nf.home}</Link>
       </div>
+      <Gtm />
     </main>
   );
 }

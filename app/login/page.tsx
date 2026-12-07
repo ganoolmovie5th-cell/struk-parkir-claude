@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import Gtm from "@/app/gtm";
 import { getDict } from "@/lib/i18n";
 import { isLoggedIn } from "@/lib/session";
 import LoginForm from "./form";
+import HardRedirect from "./hard-redirect";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getDict();
@@ -11,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Login() {
-  if (await isLoggedIn()) redirect("/");
+  if (await isLoggedIn()) return <HardRedirect />;
   const t = await getDict();
   return (
     <main className="login">
@@ -24,6 +25,7 @@ export default async function Login() {
         <LoginForm t={{ username: t.login.username, password: t.login.password, submit: t.login.submit, submitting: t.login.submitting, show: t.login.show, hide: t.login.hide }} />
         <p className="hint" style={{ margin: 0 }}><Link href="/privacy">{t.privacy}</Link></p>
       </div>
+      <Gtm />
     </main>
   );
 }
