@@ -14,3 +14,10 @@ Tarif mobil: Rp 5.000 jam pertama, +Rp 4.000 tiap jam berikutnya.
 npm i
 npm run dev
 ```
+
+## QA
+
+```bash
+./node_modules/.bin/tsc --noEmit
+npm run build
+```
