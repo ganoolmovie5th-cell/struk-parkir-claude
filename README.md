@@ -18,6 +18,9 @@ npm run dev
 ## QA
 
 ```bash
+npm test
 ./node_modules/.bin/tsc --noEmit
 npm run build
 ```
+
+Tes (vitest): tarif parkir, login (kunci 3 percobaan gagal selama 15 menit, per IP) dan cookie sesi (tanda tangan HMAC, kedaluwarsa 12 jam).
